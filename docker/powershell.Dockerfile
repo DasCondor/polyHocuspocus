@@ -6,7 +6,7 @@ ADD --checksum=sha256:e261cabc91c78a9afe8d1e5f24731ab0d38204735ab2ec94b0af551026
     https://github.com/PowerShell/PowerShell/releases/download/v7.6.10/powershell-7.6.10-linux-x64.tar.gz /tmp/pwsh.tar.gz
 RUN mkdir /opt/pwsh && tar -xzf /tmp/pwsh.tar.gz -C /opt/pwsh && chmod 0555 /opt/pwsh/pwsh
 
-FROM mcr.microsoft.com/dotnet/runtime-deps:10.0-noble-chiseled-extra@sha256:1c22aec177579fd929b21a7f2cd520f459f33ff588556890a168bc8acffa4fdf
+FROM mcr.microsoft.com/dotnet/runtime-deps:10.0-noble-chiseled-extra@sha256:6ea61654283daf48dbdbcc36cc88b69083a35a995d23ccb315c2e8239bb66e36
 COPY --from=build /opt/pwsh /opt/pwsh
 COPY powershell/hocuspocus.ps1 /app/
 ENV POWERSHELL_TELEMETRY_OPTOUT=1 POWERSHELL_UPDATECHECK=Off DOTNET_EnableDiagnostics=0
