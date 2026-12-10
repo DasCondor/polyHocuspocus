@@ -1,5 +1,5 @@
 # Hardened: an empty image holding one static binary, run as a non-root user.
-FROM rust:1-alpine@sha256:8d0e82abfdf9a38071e07cabc5afba4ddbe077631a80e4e742a760c38beadc33 AS build
+FROM rust:1-alpine@sha256:18f976945a72e7862f00f6aa3b3c96e4abb0db4316dbb098498b0eb1b936c915 AS build
 WORKDIR /src
 COPY rust/hocuspocus.rs .
 RUN rustc -O -C target-feature=+crt-static -C strip=symbols hocuspocus.rs -o /hocuspocus
