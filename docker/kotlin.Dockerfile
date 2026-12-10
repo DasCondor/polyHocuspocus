@@ -9,7 +9,7 @@ WORKDIR /src
 COPY kotlin/hocuspocus.kt .
 RUN /opt/kotlinc/bin/kotlinc hocuspocus.kt -include-runtime -d /hocuspocus.jar
 
-FROM gcr.io/distroless/java21-debian13:nonroot@sha256:128bd878463537eef7771b50fecf68faace9089f654a2d233f1c4f344e6817d9
+FROM gcr.io/distroless/java21-debian13:nonroot@sha256:249e69f52732caa6fe4d316fbad209a624ca9652f9c3f61a0dfc91105bdee0e3
 COPY --from=build /hocuspocus.jar /app/hocuspocus.jar
 USER 65532:65532
 # -XX:-UsePerfData writes nothing to /tmp, so it runs on a read-only filesystem.
